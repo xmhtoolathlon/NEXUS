@@ -56,23 +56,19 @@ NEXUS/
 
 ### 📝 Complete FIXME List
 
-- [ ] **config/settings.py:23** - Default values expose sensitive information
-- [ ] **docs/generator.py:12** - Documentation generator skips private methods
-- [ ] **scripts/deploy.py:45** - Deployment script doesn't handle rollbacks
-- [ ] **scripts/migrate.py:78** - Migration fails silently on constraint violations
-- [ ] **src/api/handlers.py:103** - Missing authentication check for admin endpoints
-- [ ] **src/api/handlers.py:156** - SQL injection vulnerability in query builder
-- [ ] **src/core/engine.py:42** - Memory leak when processing large datasets
-- [ ] **src/core/engine.py:78** - Race condition in multi-threaded execution
-- [ ] **src/core/parser.py:15** - Unicode handling breaks on special characters
-- [ ] **src/models/transaction.py:45** - Currency conversion loses precision
-- [ ] **src/models/user.py:23** - Password hashing uses deprecated algorithm
-- [ ] **src/models/user.py:89** - Session expiry not properly enforced
-- [ ] **src/utils/cache.py:67** - Cache invalidation strategy is inefficient
-- [ ] **src/utils/logger.py:12** - Log rotation not working on Windows
-- [ ] **tests/integration/test_e2e.py:89** - Test depends on external service availability
-- [ ] **tests/test_api.py:56** - Mock not properly cleaning up resources
-- [ ] **tests/test_engine.py:34** - Flaky test due to timing issues
+- [ ] **config/settings.py:13** - Default values expose sensitive information
+- [ ] **docs/generator.py:10** - Documentation generator skips private methods
+- [ ] **scripts/deploy.py:17** - Deployment script doesn't handle rollbacks
+- [ ] **scripts/migrate.py:37** - Migration fails silently on constraint violations
+- [ ] **src/api/handlers.py:67** - Missing authentication check for admin endpoints
+- [ ] **src/api/handlers.py:93** - SQL injection vulnerability in query builder
+- [ ] **src/api/handlers.py:107** - Rate limiter doesn't persist across restarts
+- [ ] **src/core/engine.py:55** - Race condition in multi-threaded execution
+- [ ] **src/models/transaction.py:20** - Currency conversion loses precision
+- [ ] **src/models/user.py:43** - Session expiry not properly enforced
+- [ ] **src/utils/cache.py:46** - Cache invalidation strategy is inefficient
+- [ ] **tests/integration/test_e2e.py:27** - Test depends on external service availability
+- [ ] **tests/test_api.py:32** - Mock not properly cleaning up resources
 
 ## 🤝 Contributing
 
