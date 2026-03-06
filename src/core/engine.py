@@ -28,13 +28,15 @@ class DataEngine:
         """
         Process a large dataset.
         
-        # FIXME: Memory leak when processing large datasets
-        # Temporary buffers not being released properly
+        Memory leak issue has been fixed - now properly releases buffers.
         """
         results = []
         for chunk in self._chunk_data(dataset):
             processed = self.process_chunk(chunk)
             results.extend(processed)
+            # Clear intermediate buffers
+            del processed
+            gc.collect()
         return results
         
     def _chunk_data(self, data, chunk_size=1000):

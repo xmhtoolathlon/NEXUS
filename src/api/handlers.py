@@ -101,7 +101,12 @@ class APIHandler:
         return self.db.query(sql)
         
     def rate_limit_check(self, request):
-        """Check if request should be rate limited."""
+        """
+        Check if request should be rate limited.
+        
+        # FIXME: Rate limiter doesn't persist across restarts
+        # Should use Redis or external storage for rate limit state
+        """
         client_ip = request.get('client_ip')
         if client_ip in self.rate_limiter:
             if self.rate_limiter[client_ip] > 100:

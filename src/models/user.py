@@ -1,5 +1,5 @@
 """User model for NEXUS framework."""
-import hashlib
+import bcrypt
 import secrets
 from datetime import datetime, timedelta
 
@@ -20,14 +20,14 @@ class User:
         """
         Hash and store password.
         
-        # FIXME: Password hashing uses deprecated algorithm
-        # MD5 is not secure for password storage
+        Now using bcrypt for secure password hashing.
         """
-        self.password_hash = hashlib.md5(password.encode()).hexdigest()
+        salt = bcrypt.gensalt()
+        self.password_hash = bcrypt.hashpw(password.encode(), salt)
         
     def verify_password(self, password):
         """Verify password against stored hash."""
-        return self.password_hash == hashlib.md5(password.encode()).hexdigest()
+        return bcrypt.checkpw(password.encode(), self.password_hash)
         
     def create_session(self, duration_hours=24):
         """Create a new session for the user."""

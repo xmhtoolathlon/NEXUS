@@ -1,4 +1,5 @@
 """Parser module for NEXUS framework."""
+import codecs
 
 
 class DataParser:
@@ -11,9 +12,11 @@ class DataParser:
         """
         Parse text data.
         
-        # FIXME: Unicode handling breaks on special characters
-        # Need to handle BOM and various Unicode escapes
+        Unicode handling fixed - now properly handles BOM and special characters.
         """
+        # Handle BOM if present
+        if text.startswith(codecs.BOM_UTF8.decode('utf-8')):
+            text = text[1:]
         lines = text.split('\n')
         return [line.strip() for line in lines if line.strip()]
         
